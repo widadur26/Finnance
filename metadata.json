@@ -1,0 +1,6 @@
+{
+  "name": "Monefy WiddCally",
+  "description": "Aplikasi catatan keuangan pribadi bergaya iOS lengkap dengan grafik donat interaktif, dompet multi-akun, anggaran bulanan, dan ekspor kode sumber Flutter/Dart.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
