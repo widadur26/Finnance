@@ -100,9 +100,9 @@ export function CashflowBarChart({
 
   const conditionColor =
     net > 0
-      ? 'text-[#16A34A] dark:text-emerald-400'
+      ? 'text-[#007AFF] dark:text-[#66AFFF]' 
       : net < 0
-      ? 'text-[#DC2626] dark:text-red-400'
+      ? 'text-[#64748B] dark:text-slate-300'
       : 'text-slate-600 dark:text-slate-300';
 
   return (
@@ -119,11 +119,11 @@ export function CashflowBarChart({
 
         <div className="flex items-center gap-4 text-[11px] font-medium text-slate-600 dark:text-slate-400 shrink-0">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#16A34A]" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#007AFF]" aria-hidden="true" />
             Pemasukan
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#DC2626]" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#93C5FD]" aria-hidden="true" />
             Pengeluaran
           </span>
         </div>
@@ -147,11 +147,11 @@ export function CashflowBarChart({
                 >
                   <div className="flex items-end justify-center gap-1 w-full h-full">
                     <div
-                      className="w-2.5 sm:w-3.5 rounded-t bg-[#16A34A] transition-all duration-300"
+                      className="w-2.5 sm:w-3.5 rounded-t bg-[#007AFF] transition-all duration-300"
                       style={{ height: `${incH}%` }}
                     />
                     <div
-                      className="w-2.5 sm:w-3.5 rounded-t bg-[#DC2626] transition-all duration-300"
+                      className="w-2.5 sm:w-3.5 rounded-t bg-[#93C5FD] transition-all duration-300"
                       style={{ height: `${expH}%` }}
                     />
                   </div>

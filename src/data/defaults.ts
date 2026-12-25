@@ -7,23 +7,23 @@ import type {
 
 export const DEFAULT_CATEGORIES: Category[] = [
   // Kategori Pengeluaran (10 exact categories requested)
-  { id: 'food', name: 'Makanan', type: 'expense', icon: 'utensils', color: '#DC2626' },
-  { id: 'transport', name: 'Transportasi', type: 'expense', icon: 'car', color: '#007AFF' },
-  { id: 'shopping', name: 'Belanja', type: 'expense', icon: 'shopping-bag', color: '#334155' },
-  { id: 'bills', name: 'Tagihan', type: 'expense', icon: 'zap', color: '#B45309' },
-  { id: 'education', name: 'Pendidikan', type: 'expense', icon: 'graduation-cap', color: '#0F766E' },
-  { id: 'health', name: 'Kesehatan', type: 'expense', icon: 'heart-pulse', color: '#B91C1C' },
-  { id: 'leisure', name: 'Hiburan', type: 'expense', icon: 'gamepad-2', color: '#475569' },
-  { id: 'internet', name: 'Internet', type: 'expense', icon: 'wifi', color: '#2563EB' },
-  { id: 'housing', name: 'Kebutuhan rumah', type: 'expense', icon: 'home', color: '#64748B' },
+  { id: 'food', name: 'Makanan', type: 'expense', icon: 'utensils', color: '#007AFF' },
+  { id: 'transport', name: 'Transportasi', type: 'expense', icon: 'car', color: '#60A5FA' },
+  { id: 'shopping', name: 'Belanja', type: 'expense', icon: 'shopping-bag', color: '#93C5FD' },
+  { id: 'bills', name: 'Tagihan', type: 'expense', icon: 'zap', color: '#38A7F0' },
+  { id: 'education', name: 'Pendidikan', type: 'expense', icon: 'graduation-cap', color: '#2563EB' },
+  { id: 'health', name: 'Kesehatan', type: 'expense', icon: 'heart-pulse', color: '#60A5FA' },
+  { id: 'leisure', name: 'Hiburan', type: 'expense', icon: 'gamepad-2', color: '#93C5FD' },
+  { id: 'internet', name: 'Internet', type: 'expense', icon: 'wifi', color: '#38A7F0' },
+  { id: 'housing', name: 'Kebutuhan rumah', type: 'expense', icon: 'home', color: '#1D4ED8' },
   { id: 'expense_other', name: 'Lainnya', type: 'expense', icon: 'more-horizontal', color: '#94A3B8' },
 
   // Kategori Pemasukan (6 exact categories requested)
-  { id: 'salary', name: 'Gaji', type: 'income', icon: 'briefcase', color: '#15803D' },
-  { id: 'business', name: 'Bisnis', type: 'income', icon: 'store', color: '#16A34A' },
-  { id: 'freelance', name: 'Freelance', type: 'income', icon: 'coins', color: '#059669' },
-  { id: 'invest', name: 'Investasi', type: 'income', icon: 'trending-up', color: '#007AFF' },
-  { id: 'gift', name: 'Hadiah', type: 'income', icon: 'gift', color: '#0F766E' },
+  { id: 'salary', name: 'Gaji', type: 'income', icon: 'briefcase', color: '#007AFF' },
+  { id: 'business', name: 'Bisnis', type: 'income', icon: 'store', color: '#60A5FA' },
+  { id: 'freelance', name: 'Freelance', type: 'income', icon: 'coins', color: '#93C5FD' },
+  { id: 'invest', name: 'Investasi', type: 'income', icon: 'trending-up', color: '#2563EB' },
+  { id: 'gift', name: 'Hadiah', type: 'income', icon: 'gift', color: '#38A7F0' },
   { id: 'income_other', name: 'Lainnya', type: 'income', icon: 'more-horizontal', color: '#64748B' },
 ];
 
@@ -34,7 +34,7 @@ export const DEFAULT_WALLETS: Wallet[] = [
     subtitle: 'Dompet harian',
     initialBalance: 650000,
     icon: 'banknote',
-    color: '#16A34A',
+    color: '#007AFF',
   },
   {
     id: 'bca',

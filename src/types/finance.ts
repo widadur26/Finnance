@@ -4,7 +4,7 @@ export type PeriodMode = 'day' | 'week' | 'month' | 'year' | 'all';
 
 export type CurrencyCode = 'IDR' | 'USD' | 'EUR' | 'SGD';
 
-export type AppTab = 'overview' | 'history' | 'wallets' | 'flutter';
+export type AppTab = 'overview' | 'history' | 'stats' | 'wallets' | 'flutter';
 
 export type IconKey =
   | 'utensils'

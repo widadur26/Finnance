@@ -4,18 +4,22 @@
  */
 
 import {
+  ArrowDownLeft,
+  ArrowRightLeft,
   ChevronLeft,
   ChevronRight,
   Code2,
   List,
   PieChart,
   Plus,
+  Target,
   Wallet as WalletIcon,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CashflowBarChart } from './components/CashflowBarChart';
 import { FlutterCodeView } from './components/FlutterCodeView';
 import { HistoryView } from './components/HistoryView';
+import { MonthlyAnalysisView } from './components/MonthlyAnalysisView';
 import { CategoryIcon } from './components/IconBadge';
 import { MonefyDonutWheel } from './components/MonefyDonutWheel';
 import { TransactionList } from './components/TransactionList';
@@ -43,6 +47,7 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: 'overview', label: 'Ringkasan', mobileLabel: 'Ringkasan', icon: PieChart },
   { id: 'history', label: 'Riwayat', mobileLabel: 'Riwayat', icon: List },
+  { id: 'stats', label: 'Statistik', mobileLabel: 'Statistik', icon: PieChart },
   { id: 'wallets', label: 'Akun & Kategori', mobileLabel: 'Kelola', icon: WalletIcon },
   { id: 'flutter', label: 'Kode Flutter', mobileLabel: 'Flutter', icon: Code2 },
 ];
@@ -151,16 +156,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FB] dark:bg-[#0b0d11] text-[#111827] dark:text-[#f3f4f6]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FB] text-[#111827]">
       {/* Top Bar Contract: Brand — Nav Links — Primary Action */}
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#0f1218]/95 backdrop-blur-md border-b border-[#E5E7EB] dark:border-[#222734] pt-safe">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-13 md:h-16 flex items-center justify-between gap-8">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className="text-base md:text-lg font-bold tracking-tight text-[#111827] dark:text-white whitespace-nowrap shrink-0"
+            className="flex flex-col items-start leading-tight text-[#111827] whitespace-nowrap shrink-0"
           >
-            Monefy WiddCally
+            <span className="text-base md:text-lg font-bold tracking-tight">Dompetku</span>
+            <span className="mt-0.5 text-[11px] font-medium text-slate-500">Halo, Randy</span>
           </button>
 
           <nav
@@ -201,7 +207,7 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-12">
-        {(activeTab === 'overview' || activeTab === 'history') && (
+        {activeTab === 'history' && (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div className="flex items-center gap-1">
               <button
@@ -254,66 +260,62 @@ export default function App() {
         {/* OVERVIEW / DASHBOARD */}
         {activeTab === 'overview' && (
           <div className="space-y-6 animate-fade-in">
-            {/* Top summary strip: Total Balance + Income + Expense + Net */}
-            <section className="bg-white dark:bg-[#161a22] rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#262b36]">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <section className="rounded-[20px] bg-[#0F74D6] px-5 py-5 text-white shadow-sm">
+              <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Total Saldo Keseluruhan
-                  </div>
-                  <div className="mt-1 text-3xl sm:text-4xl font-bold tracking-tight text-[#111827] dark:text-white tabular-nums">
+                  <p className="text-[13px] font-medium text-blue-100">Total Saldo</p>
+                  <p className="mt-1 text-[28px] leading-none font-bold tracking-tight tabular-nums">
                     {formatCurrency(store.totalNetWorth, store.settings.currency)}
-                  </div>
-                  <div className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    {store.wallets.length} akun aktif ·{' '}
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('wallets')}
-                      className="text-[#007AFF] font-semibold hover:underline"
-                    >
-                      Kelola akun &amp; kategori
-                    </button>
-                  </div>
+                  </p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('wallets')}
+                  className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center"
+                  aria-label="Kelola akun"
+                >
+                  <WalletIcon className="w-4 h-4" />
+                </button>
+              </div>
 
-                <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-4 md:pt-0 border-t md:border-t-0 border-[#E5E7EB] dark:border-[#262b36]">
-                  <div>
-                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      Pemasukan
-                    </div>
-                    <div className="mt-1 text-base sm:text-lg font-bold text-[#16A34A] dark:text-emerald-400 tabular-nums whitespace-nowrap">
-                      {formatCurrency(totalIncome, store.settings.currency, true)}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      Pengeluaran
-                    </div>
-                    <div className="mt-1 text-base sm:text-lg font-bold text-[#DC2626] dark:text-red-400 tabular-nums whitespace-nowrap">
-                      {formatCurrency(totalExpense, store.settings.currency, true)}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      Selisih Bersih
-                    </div>
-                    <div
-                      className={`mt-1 text-base sm:text-lg font-bold tabular-nums whitespace-nowrap ${
-                        periodNet >= 0
-                          ? 'text-[#111827] dark:text-white'
-                          : 'text-[#DC2626] dark:text-red-400'
-                      }`}
-                    >
-                      {periodNet >= 0 ? '+' : ''}
-                      {formatCurrency(periodNet, store.settings.currency, true)}
-                    </div>
-                  </div>
+              <div className="mt-5">
+                <div className="flex items-center justify-between text-[11px] text-blue-100">
+                  <span>Anggaran bulan ini</span>
+                  <span>{Math.max(0, Math.round((1 - totalExpense / Math.max(store.settings.monthlyBudgetTotal, 1)) * 100))}% tersisa</span>
+                </div>
+                <div className="mt-2 h-1.5 rounded-full bg-white/30 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-white"
+                    style={{ width: `${Math.min(100, Math.max(4, (totalExpense / Math.max(store.settings.monthlyBudgetTotal, 1)) * 100))}%` }}
+                  />
                 </div>
               </div>
             </section>
 
-            {/* Primary 2-column workspace */}
-            <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-6 items-start">
+            <section className="rounded-[18px] border border-[#E5EAF1] bg-white p-2 shadow-sm">
+              <div className="grid grid-cols-4">
+                {[
+                  { label: 'Pemasukan', icon: ArrowDownLeft, type: 'income' as const },
+                  { label: 'Pengeluaran', icon: ArrowDownLeft, type: 'expense' as const },
+                  { label: 'Transfer', icon: ArrowRightLeft, type: 'transfer' as const },
+                  { label: 'Target', icon: Target, type: 'expense' as const },
+                ].map((action) => (
+                  <button
+                    key={action.label}
+                    type="button"
+                    onClick={() => action.label === 'Target' ? setActiveTab('wallets') : openQuickAdd(action.type)}
+                    className="flex min-h-[78px] flex-col items-center justify-center gap-2 rounded-xl text-[11px] font-semibold text-[#4B5563] transition-colors hover:bg-[#F4F7FB]"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EDF5FF] text-[#007AFF]">
+                      <action.icon className={`h-[18px] w-[18px] ${action.label === 'Pengeluaran' ? '-scale-x-100' : ''}`} />
+                    </span>
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <div className="mx-auto grid w-full max-w-[620px] gap-5 items-start lg:max-w-none lg:grid-cols-[1.05fr_0.95fr]">
               {/* Left: Category Donut Diagram + Quick Entry */}
               <div className="space-y-6">
                 <MonefyDonutWheel
@@ -468,6 +470,18 @@ export default function App() {
           />
         )}
 
+        {/* MONTHLY ANALYSIS */}
+        {activeTab === 'stats' && (
+          <MonthlyAnalysisView
+            transactions={periodTransactions}
+            categories={store.categories}
+            currency={store.settings.currency}
+            periodLabel={periodRange.label}
+            onPrevious={() => setAnchorDate((d) => shiftPeriodAnchor(periodMode, d, -1))}
+            onNext={() => setAnchorDate((d) => shiftPeriodAnchor(periodMode, d, 1))}
+          />
+        )}
+
         {/* FLUTTER / DART SOURCE CODE VIEW */}
         {activeTab === 'flutter' && <FlutterCodeView />}
       </main>
@@ -475,28 +489,28 @@ export default function App() {
       {/* Fixed Bottom iOS Tab Bar (Mobile Only) */}
       <nav
         aria-label="Navigasi bawah"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0f1218]/95 backdrop-blur-md border-t border-[#E5E7EB] dark:border-[#222734] pb-safe"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#E5E7EB] pb-safe"
       >
-        <div className="grid grid-cols-4 h-15 items-center">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center min-h-[44px] transition-colors ${
-                  active ? 'text-[#007AFF]' : 'text-slate-500 dark:text-slate-400'
-                }`}
-              >
-                <Icon className="w-5 h-5" strokeWidth={active ? 2.3 : 1.8} />
-                <span className="text-[10px] font-medium tracking-tight mt-0.5 whitespace-nowrap">
-                  {item.mobileLabel}
-                </span>
-              </button>
-            );
-          })}
+        <div className="grid grid-cols-5 h-16 items-center px-2">
+          <button type="button" onClick={() => setActiveTab('overview')} className={`flex flex-col items-center justify-center min-h-[44px] ${activeTab === 'overview' ? 'text-[#007AFF]' : 'text-slate-500'}`}>
+            <PieChart className="w-5 h-5" />
+            <span className="mt-1 text-[10px] font-semibold">Ringkasan</span>
+          </button>
+          <button type="button" onClick={() => setActiveTab('history')} className={`flex flex-col items-center justify-center min-h-[44px] ${activeTab === 'history' ? 'text-[#007AFF]' : 'text-slate-500'}`}>
+            <List className="w-5 h-5" />
+            <span className="mt-1 text-[10px] font-semibold">Catat</span>
+          </button>
+          <button type="button" onClick={() => openQuickAdd('expense')} aria-label="Tambah transaksi" className="mx-auto flex h-12 w-12 -translate-y-3 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-[0_6px_18px_rgba(0,122,255,0.24)]">
+            <Plus className="h-6 w-6" strokeWidth={2.5} />
+          </button>
+          <button type="button" onClick={() => setActiveTab('stats')} className={`flex flex-col items-center justify-center min-h-[44px] ${activeTab === 'stats' ? 'text-[#007AFF]' : 'text-slate-500'}`}>
+            <PieChart className="w-5 h-5" />
+            <span className="mt-1 text-[10px] font-semibold">Statistik</span>
+          </button>
+          <button type="button" onClick={() => setActiveTab('wallets')} className={`flex flex-col items-center justify-center min-h-[44px] ${activeTab === 'wallets' ? 'text-[#007AFF]' : 'text-slate-500'}`}>
+            <WalletIcon className="w-5 h-5" />
+            <span className="mt-1 text-[10px] font-semibold">Akun</span>
+          </button>
         </div>
       </nav>
 

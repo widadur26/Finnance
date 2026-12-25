@@ -74,11 +74,7 @@ export function TransactionList({
                 const wallet = walletMap[tx.walletId];
                 const toWallet = tx.toWalletId ? walletMap[tx.toWalletId] : undefined;
                 const isTransfer = tx.type === 'transfer';
-                const iconColor = isTransfer
-                  ? '#007AFF'
-                  : tx.type === 'income'
-                  ? '#16A34A'
-                  : cat?.color || '#DC2626';
+                const iconColor = '#007AFF';
                 const title = tx.note
                   ? tx.note
                   : isTransfer
@@ -139,13 +135,7 @@ export function TransactionList({
                     </div>
 
                     <div
-                      className={`text-sm font-semibold tabular-nums whitespace-nowrap shrink-0 ${
-                        tx.type === 'expense'
-                          ? 'text-[#DC2626] dark:text-red-400'
-                          : tx.type === 'income'
-                          ? 'text-[#16A34A] dark:text-emerald-400'
-                          : 'text-[#007AFF]'
-                      }`}
+                      className="text-sm font-semibold tabular-nums whitespace-nowrap shrink-0 text-[#007AFF]"
                     >
                       {tx.type === 'expense' ? '-' : tx.type === 'income' ? '+' : ''}
                       {formatCurrency(tx.amount, currency)}

@@ -1,4 +1,4 @@
-import { Delete, Trash2, X } from 'lucide-react';
+import { ChevronLeft, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type {
   Category,
@@ -28,7 +28,7 @@ interface TransactionModalProps {
   onDelete?: (id: string) => void;
 }
 
-const KEYPAD_KEYS = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '000', '0', 'del'];
+
 
 export function TransactionModal({
   isOpen,
@@ -151,12 +151,7 @@ export function TransactionModal({
 
   if (!isOpen) return null;
 
-  const accentBg =
-    type === 'expense'
-      ? 'bg-[#DC2626] hover:bg-[#B91C1C]'
-      : type === 'income'
-      ? 'bg-[#16A34A] hover:bg-[#15803D]'
-      : 'bg-[#007AFF] hover:bg-[#0066D6]';
+  const accentBg = 'bg-[#10A89A] hover:bg-[#0B9186]';
 
   const quickPresets =
     currency === 'IDR' ? [25000, 50000, 100000, 250000] : [10, 25, 50, 100];
@@ -173,39 +168,37 @@ export function TransactionModal({
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full sm:max-w-[440px] max-h-[94vh] overflow-y-auto no-scrollbar bg-white dark:bg-[#161a22] rounded-t-3xl sm:rounded-2xl border border-[#E5E7EB] dark:border-[#262b36] animate-sheet-up flex flex-col"
+        className="fixed inset-x-0 bottom-0 mx-auto h-[94vh] w-full max-w-[440px] overflow-y-auto no-scrollbar bg-white dark:bg-[#161a22] rounded-t-3xl sm:relative sm:inset-auto sm:bottom-auto sm:h-auto sm:max-h-[94vh] sm:rounded-2xl border border-[#E5E7EB] dark:border-[#262b36] animate-sheet-up flex flex-col"
       >
         {/* Mobile grab handle */}
         <div className="sm:hidden w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mt-2.5" />
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 pt-4 pb-2">
+        <div className="grid grid-cols-[40px_1fr_40px] items-center px-4 pt-3 pb-2">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Kembali"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-slate-700 hover:bg-[#F3F4F6] transition-colors"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
           <h2
             id="tx-modal-title"
-            className="text-base font-semibold text-[#111827] dark:text-white"
+            className="text-center text-base font-bold text-[#111827] dark:text-white"
           >
             {editingTransaction ? 'Ubah Transaksi' : 'Catat Transaksi'}
           </h2>
-          <div className="flex items-center gap-1">
-            {editingTransaction && onDelete && !confirmDelete && (
-              <button
-                type="button"
-                onClick={() => setConfirmDelete(true)}
-                aria-label="Hapus transaksi"
-                className="w-10 h-10 rounded-full flex items-center justify-center text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors"
-              >
-                <Trash2 className="w-[18px] h-[18px]" />
-              </button>
-            )}
+          {editingTransaction && onDelete && !confirmDelete ? (
             <button
               type="button"
-              onClick={onClose}
-              aria-label="Tutup"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-[#F3F4F6] dark:hover:bg-[#232834] transition-colors"
+              onClick={() => setConfirmDelete(true)}
+              aria-label="Hapus transaksi"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors"
             >
-              <X className="w-5 h-5" />
+              <Trash2 className="w-[18px] h-[18px]" />
             </button>
-          </div>
+          ) : <span />}
         </div>
 
         {/* Inline Delete Confirmation Banner (iOS native-feeling, no window.confirm) */}
@@ -228,7 +221,7 @@ export function TransactionModal({
                   onDelete(editingTransaction.id);
                   onClose();
                 }}
-                className="px-3 py-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold"
+                className="px-3 py-1.5 rounded-lg bg-[#007AFF] hover:bg-[#0066D6] text-white text-xs font-semibold"
               >
                 Ya, Hapus
               </button>
@@ -238,12 +231,11 @@ export function TransactionModal({
 
         <div className="px-5 pb-5 space-y-3.5">
           {/* Type segmented control */}
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#F3F4F6] dark:bg-[#0f1218]">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F3F4F6] dark:bg-[#0f1218]">
             {(
               [
                 { id: 'expense', label: 'Pengeluaran' },
                 { id: 'income', label: 'Pemasukan' },
-                { id: 'transfer', label: 'Transfer' },
               ] as const
             ).map((opt) => (
               <button
@@ -267,13 +259,7 @@ export function TransactionModal({
               {CURRENCY_META[currency].label}
             </div>
             <div
-              className={`mt-0.5 text-3xl font-bold tracking-tight tabular-nums ${
-                type === 'expense'
-                  ? 'text-[#DC2626] dark:text-red-400'
-                  : type === 'income'
-                  ? 'text-[#16A34A] dark:text-emerald-400'
-                  : 'text-[#007AFF]'
-              }`}
+              className="mt-0.5 text-3xl font-bold tracking-tight tabular-nums text-[#111827] dark:text-white"
             >
               {formatCurrency(parsedAmount, currency)}
             </div>
@@ -294,44 +280,30 @@ export function TransactionModal({
             </div>
           </div>
 
-          {/* Wallet selectors */}
-          <div className={type === 'transfer' ? 'grid grid-cols-2 gap-2.5' : ''}>
-            <label className="block">
-              <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
-                {type === 'transfer' ? 'Akun Sumber' : 'Akun / Dompet'}
+          {/* Payment source */}
+          {type !== 'transfer' && (
+            <div>
+              <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+                Residu Pembayaran
               </span>
-              <select
-                value={walletId}
-                onChange={(e) => setWalletId(e.target.value)}
-                className="w-full h-10 rounded-xl bg-[#F8F9FB] dark:bg-[#0f1218] border border-[#E5E7EB] dark:border-[#262b36] px-3 text-sm font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]"
-              >
-                {wallets.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {w.name}
-                  </option>
+              <div className="flex flex-wrap gap-2">
+                {wallets.slice(0, 4).map((wallet) => (
+                  <button
+                    key={wallet.id}
+                    type="button"
+                    onClick={() => setWalletId(wallet.id)}
+                    className={`h-9 px-3 rounded-full border text-xs font-semibold transition-colors ${
+                      walletId === wallet.id
+                        ? 'border-[#007AFF] bg-[#EDF5FF] text-[#007AFF]'
+                        : 'border-[#E5E7EB] bg-white text-slate-600'
+                    }`}
+                  >
+                    {wallet.name}
+                  </button>
                 ))}
-              </select>
-            </label>
-
-            {type === 'transfer' && (
-              <label className="block">
-                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
-                  Akun Tujuan
-                </span>
-                <select
-                  value={toWalletId}
-                  onChange={(e) => setToWalletId(e.target.value)}
-                  className="w-full h-10 rounded-xl bg-[#F8F9FB] dark:bg-[#0f1218] border border-[#E5E7EB] dark:border-[#262b36] px-3 text-sm font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]"
-                >
-                  {wallets.map((w) => (
-                    <option key={w.id} value={w.id}>
-                      {w.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
+              </div>
+            </div>
+          )}
 
           {/* Date & Time fields */}
           <div className="grid grid-cols-2 gap-2.5">
@@ -359,40 +331,22 @@ export function TransactionModal({
             </label>
           </div>
 
-          {/* Category grid */}
+          {/* Category */}
           {type !== 'transfer' && (
-            <div>
+            <label className="block">
               <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1.5">
                 Kategori
               </span>
-              <div className="grid grid-cols-4 gap-1.5 max-h-[136px] overflow-y-auto no-scrollbar pr-0.5">
-                {availableCategories.map((cat) => {
-                  const selected = categoryId === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setCategoryId(cat.id)}
-                      className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-center transition-colors min-h-[54px] ${
-                        selected
-                          ? 'bg-[#007AFF] text-white border-[#007AFF]'
-                          : 'bg-white dark:bg-[#0f1218] text-slate-700 dark:text-slate-300 border-[#E5E7EB] dark:border-[#262b36] hover:border-slate-400'
-                      }`}
-                    >
-                      <span
-                        className="mb-1"
-                        style={{ color: selected ? undefined : cat.color }}
-                      >
-                        <CategoryIcon name={cat.icon} className="w-4 h-4" />
-                      </span>
-                      <span className="text-[11px] font-medium truncate w-full">
-                        {cat.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+              <select
+                value={categoryId}
+                onChange={(e) => setCategoryId(e.target.value)}
+                className="w-full h-10 rounded-xl bg-white border border-[#E5E7EB] px-3 text-sm font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#007AFF]"
+              >
+                {availableCategories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>{cat.name}</option>
+                ))}
+              </select>
+            </label>
           )}
 
           {/* Note input */}
@@ -404,21 +358,6 @@ export function TransactionModal({
             maxLength={80}
             className="w-full h-10 rounded-xl bg-[#F8F9FB] dark:bg-[#0f1218] border border-[#E5E7EB] dark:border-[#262b36] px-3.5 text-sm text-[#111827] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#007AFF]"
           />
-
-          {/* Tactile Numeric Keypad */}
-          <div className="grid grid-cols-3 gap-1.5">
-            {KEYPAD_KEYS.map((key) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => handleKeyPress(key)}
-                className="h-10 rounded-xl bg-[#F3F4F6] dark:bg-[#232834] hover:bg-[#E5E7EB] dark:hover:bg-[#2d3342] active:scale-[0.97] text-base font-semibold text-[#111827] dark:text-white tabular-nums flex items-center justify-center transition-all"
-                aria-label={key === 'del' ? 'Hapus digit' : `Angka ${key}`}
-              >
-                {key === 'del' ? <Delete className="w-5 h-5" /> : key}
-              </button>
-            ))}
-          </div>
 
           {error && (
             <p className="text-xs font-medium text-[#DC2626] dark:text-red-400 text-center">

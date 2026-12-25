@@ -98,7 +98,7 @@ export function MonefyDonutWheel({
             onClick={() => onModeChange('expense')}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
               mode === 'expense'
-                ? 'bg-white dark:bg-[#232834] text-[#DC2626] dark:text-red-400 border border-[#E5E7EB]/80 dark:border-[#2e3545]'
+                ? 'bg-white dark:bg-[#232834] text-[#007AFF] dark:text-[#66AFFF] border border-[#E5E7EB]/80 dark:border-[#2e3545]'
                 : 'text-slate-600 dark:text-slate-400 hover:text-[#111827] dark:hover:text-white'
             }`}
           >
@@ -110,7 +110,7 @@ export function MonefyDonutWheel({
             onClick={() => onModeChange('income')}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
               mode === 'income'
-                ? 'bg-white dark:bg-[#232834] text-[#16A34A] dark:text-emerald-400 border border-[#E5E7EB]/80 dark:border-[#2e3545]'
+                ? 'bg-white dark:bg-[#232834] text-[#007AFF] dark:text-[#66AFFF] border border-[#E5E7EB]/80 dark:border-[#2e3545]'
                 : 'text-slate-600 dark:text-slate-400 hover:text-[#111827] dark:hover:text-white'
             }`}
           >
@@ -175,8 +175,8 @@ export function MonefyDonutWheel({
               hoveredCategory
                 ? 'text-[#111827] dark:text-white'
                 : mode === 'expense'
-                ? 'text-[#DC2626] dark:text-red-400'
-                : 'text-[#16A34A] dark:text-emerald-400'
+                ? 'text-[#007AFF] dark:text-[#66AFFF]'
+                : 'text-[#007AFF] dark:text-[#66AFFF]'
             }`}
           >
             {formatCurrency(
@@ -252,7 +252,7 @@ export function MonefyDonutWheel({
         <button
           type="button"
           onClick={() => onQuickAdd('expense')}
-          className="h-11 rounded-xl bg-white dark:bg-[#1c212c] border border-[#FECACA] dark:border-red-900/50 hover:bg-[#FEF2F2] dark:hover:bg-red-950/30 text-[#DC2626] dark:text-red-400 font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-colors whitespace-nowrap"
+          className="h-11 rounded-xl bg-white dark:bg-[#1c212c] border border-[#CFE3FF] dark:border-[#294B73] hover:bg-[#EDF5FF] dark:hover:bg-[#1d344f] text-[#007AFF] dark:text-[#66AFFF] font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-colors whitespace-nowrap"
         >
           <Minus className="w-4 h-4" strokeWidth={2.5} />
           <span>Pengeluaran</span>
@@ -271,7 +271,7 @@ export function MonefyDonutWheel({
         <button
           type="button"
           onClick={() => onQuickAdd('income')}
-          className="h-11 rounded-xl bg-white dark:bg-[#1c212c] border border-[#BBF7D0] dark:border-emerald-900/50 hover:bg-[#F0FDF4] dark:hover:bg-emerald-950/30 text-[#16A34A] dark:text-emerald-400 font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-colors whitespace-nowrap"
+          className="h-11 rounded-xl bg-white dark:bg-[#1c212c] border border-[#CFE3FF] dark:border-[#294B73] hover:bg-[#EDF5FF] dark:hover:bg-[#1d344f] text-[#007AFF] dark:text-[#66AFFF] font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-colors whitespace-nowrap"
         >
           <Plus className="w-4 h-4" strokeWidth={2.5} />
           <span>Pemasukan</span>
