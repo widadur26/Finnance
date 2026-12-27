@@ -1,45 +1,45 @@
 # Keuangan — Monefy (WiddCally)
 
-Aplikasi manajemen keuangan pribadi multi-platform yang menggabungkan antarmuka web berbasis **React + TypeScript + Vite** dan aplikasi lintas platform berbasis **Flutter & Dart** (`monefy_widdcally`). Proyek ini dirancang untuk mencatat pemasukan dan pengeluaran, memantau anggaran bulanan, menelusuri riwayat transaksi, menganalisis statistik, serta mengelola akun atau dompet dalam satu ekosistem.
+A multi-platform personal finance management application combining a **React + TypeScript + Vite** web interface and a **Flutter & Dart** cross-platform app (`monefy_widdcally`). Designed to track income and expenses, monitor monthly budgets, browse transaction history, analyze spending statistics, and manage accounts or wallets within a single ecosystem.
 
-## Ringkasan Fitur & Arsitektur
-- **Pencatatan Transaksi:** Mendukung input transaksi baru, peninjauan detail transaksi, serta penyaringan berdasarkan periode waktu.
-- **Dashboard & Ringkasan:** Menyajikan gambaran saldo, arus kas, dan kalkulasi ringkasan melalui lapisan domain (`summary_calculator.dart`).
-- **Anggaran & Kategori:** Pengelolaan daftar serta form akun/dompet, kategori, dan batas anggaran (`budgets`, `accounts`, `categories`).
-- **Riwayat & Statistik:** Tampilan riwayat transaksi dan analisis bulanan (termasuk komponen `MonthlyAnalysisView.tsx` di sisi web).
-- **Penyimpanan & Lingkungan:** Mendukung konfigurasi variabel lingkungan berbasis template (`.env.example`) serta eksperimen penyimpanan lokal/Drift (`_drifttest/`, worker web Drift/SQLite).
-- **Multi-Platform:**
+## Key Features & Architecture
+- **Transaction Logging:** Supports creating new transactions, inspecting transaction details, and filtering records by time period.
+- **Dashboard & Summaries:** Provides balance overviews, cash-flow snapshots, and summary calculations via the domain layer (`summary_calculator.dart`).
+- **Budgets & Categories:** Dedicated screens and forms for accounts/wallets, categories, and budget limits (`budgets`, `accounts`, `categories`).
+- **History & Statistics:** Full transaction history views and monthly breakdowns (including `MonthlyAnalysisView.tsx` on the web side).
+- **Storage & Environment:** Template-based environment configuration (`.env.example`) alongside local/Drift storage experiments (`_drifttest/`, Drift/SQLite web workers).
+- **Multi-Platform Layout:**
   - **Web (Root):** React, TypeScript, Vite (`index.html`, `package.json`, `tsconfig.json`, `vite.config.ts`).
-  - **Flutter (`monefy_widdcally/`):** Struktur fitur terpisah (`auth`, `common`, `dashboard`, `history`, `manage`, `stats`, `transactions`) dengan target Android, iOS, Web, dan Windows.
+  - **Flutter (`monefy_widdcally/`):** Feature-modularized structure (`auth`, `common`, `dashboard`, `history`, `manage`, `stats`, `transactions`) targeting Android, iOS, Web, and Windows.
 
-## Teknologi yang Digunakan
-- **Frontend Web:** React, TypeScript, Vite, npm / lockfile (`package-lock.json`).
-- **Aplikasi Flutter:** Flutter SDK (teruji di lingkungan lokal dengan Dart & Drift/SQLite web worker).
-- **Version Control & Keamanan:** Git, `.gitignore` (mengabaikan file rahasia `.env` / `.env.*`), serta dokumentasi `README.md`.
+## Tech Stack
+- **Web Frontend:** React, TypeScript, Vite, npm / lockfile (`package-lock.json`).
+- **Flutter App:** Flutter SDK with Dart and Drift/SQLite web worker support.
+- **Version Control & Security:** Git, `.gitignore` (excluding `.env` / `.env.*` secrets), and repository documentation (`README.md`).
 
-## Struktur Proyek
+## Project Structure
 ```text
 Finance/
-├── _drifttest/                                 # Direktori uji coba Drift / SQLite
-├── _scaffold/                                  # Kerangka awal dan aset eksperimen proyek
-├── monefy_widdcally/                           # Aplikasi Flutter / Dart
-│   ├── android/                                # Konfigurasi dan build Android
-│   ├── ios/                                    # Konfigurasi dan build iOS
-│   ├── lib/                                    # Kode sumber utama Flutter
+├── _drifttest/                                 # Drift / SQLite test directory
+├── _scaffold/                                  # Initial scaffolding and experimental assets
+├── monefy_widdcally/                           # Flutter / Dart application
+│   ├── android/                                # Android build configuration
+│   ├── ios/                                    # iOS build configuration
+│   ├── lib/                                    # Primary Flutter source code
 │   │   ├── domain/
 │   │   │   └── usecases/
-│   │   │       └── summary_calculator.dart     # Kalkulasi ringkasan keuangan
+│   │   │       └── summary_calculator.dart     # Financial summary calculations
 │   │   ├── features/
 │   │   │   ├── auth/
-│   │   │   │   └── login_screen.dart           # Halaman login
+│   │   │   │   └── login_screen.dart           # Authentication screen
 │   │   │   ├── common/
-│   │   │   │   ├── period_filter.dart          # Logika filter periode
-│   │   │   │   ├── period_selector_bar.dart    # Bar pemilih periode
-│   │   │   │   └── transaction_tile.dart       # Komponen item transaksi
+│   │   │   │   ├── period_filter.dart          # Period filtering logic
+│   │   │   │   ├── period_selector_bar.dart    # Period selector UI bar
+│   │   │   │   └── transaction_tile.dart       # Transaction list item widget
 │   │   │   ├── dashboard/
-│   │   │   │   └── dashboard_screen.dart       # Halaman utama ringkasan
+│   │   │   │   └── dashboard_screen.dart       # Overview dashboard
 │   │   │   ├── history/
-│   │   │   │   └── history_screen.dart         # Riwayat transaksi
+│   │   │   │   └── history_screen.dart         # Transaction history
 │   │   │   ├── manage/
 │   │   │   │   ├── accounts/
 │   │   │   │   │   ├── account_form_screen.dart
@@ -51,86 +51,86 @@ Finance/
 │   │   │   │   │   ├── categories_screen.dart
 │   │   │   │   │   └── category_form_screen.dart
 │   │   │   │   ├── settings/
-│   │   │   │   │   └── settings_screen.dart    # Pengaturan aplikasi
-│   │   │   │   └── manage_screen.dart          # Pusat pengelolaan data master
+│   │   │   │   │   └── settings_screen.dart    # App settings
+│   │   │   │   └── manage_screen.dart          # Master data management hub
 │   │   │   ├── stats/
-│   │   │   │   └── stats_screen.dart           # Statistik & visualisasi
+│   │   │   │   └── stats_screen.dart           # Charts and statistics
 │   │   │   └── transactions/
-│   │   │       ├── add_transaction_screen.dart # Form tambah transaksi
+│   │   │       ├── add_transaction_screen.dart # Add transaction form
 │   │   │       └── transaction_detail_screen.dart
-│   │   └── main.dart                           # Entry point aplikasi Flutter
+│   │   └── main.dart                           # Flutter entry point
 │   ├── test/
-│   │   ├── smoke_test.dart                     # Smoke test
-│   │   └── widget_test.dart                    # Widget test
+│   │   ├── smoke_test.dart                     # Smoke tests
+│   │   └── widget_test.dart                    # Widget tests
 │   ├── web/
-│   │   ├── icons/                              # Ikon PWA / web
-│   │   ├── drift_worker.dart                   # Worker Drift
-│   │   ├── drift_worker.js                     # Hasil kompilasi worker JS
-│   │   ├── favicon.png                         # Favicon web
-│   │   ├── index.html                          # Template HTML Flutter Web
-│   │   ├── manifest.json                       # Manifest aplikasi web
-│   │   └── sqlite3.wasm                        # Binary SQLite WASM
-│   ├── windows/                                # Konfigurasi dan build Windows desktop
-│   ├── .gitignore                              # Aturan ignore khusus modul Flutter
-│   ├── analysis_options.yaml                   # Aturan lint Dart/Flutter
-│   ├── pubspec.lock                            # Kunci versi dependensi Dart
-│   ├── pubspec.yaml                            # Definisi paket & dependensi Flutter
-│   └── README.md                               # Dokumentasi modul Flutter
-├── src/                                        # Kode sumber aplikasi web React + Vite
+│   │   ├── icons/                              # PWA / web icons
+│   │   ├── drift_worker.dart                   # Drift web worker source
+│   │   ├── drift_worker.js                     # Compiled worker script
+│   │   ├── favicon.png                         # Web favicon
+│   │   ├── index.html                          # Flutter Web HTML template
+│   │   ├── manifest.json                       # Web app manifest
+│   │   └── sqlite3.wasm                        # SQLite WASM binary
+│   ├── windows/                                # Windows desktop configuration
+│   ├── .gitignore                              # Flutter module ignore rules
+│   ├── analysis_options.yaml                   # Dart/Flutter lint configuration
+│   ├── pubspec.lock                            # Locked Dart dependencies
+│   ├── pubspec.yaml                            # Flutter package manifest
+│   └── README.md                               # Flutter module documentation
+├── src/                                        # React + Vite web source code
 │   └── components/
-│       └── MonthlyAnalysisView.tsx             # Tampilan analisis bulanan
-├── .env.example                                # Contoh variabel lingkungan
-├── .gitignore                                  # Aturan ignore root repository
-├── flutter-preview-final.png                   # Pratinjau UI Flutter (final)
-├── flutter-preview.png                         # Pratinjau UI Flutter
-├── index.html                                  # Entry HTML aplikasi web
-├── login-premium-after.png                     # Pratinjau halaman login (sesudah)
-├── login-premium.png                           # Pratinjau halaman login (awal)
-├── metadata.json                               # Metadata proyek / applet
-├── package-lock.json                           # Kunci dependensi npm
-├── package.json                                # Skrip & dependensi React + Vite
-├── react-preview.png                           # Pratinjau UI React
-├── README.md                                   # Dokumentasi utama repository
-├── reference-preview.png                       # Referensi desain UI
-├── run-check.png                               # Bukti pemeriksaan runtime
-├── tsconfig.json                               # Konfigurasi TypeScript
-└── vite.config.ts                              # Konfigurasi Vite
+│       └── MonthlyAnalysisView.tsx             # Monthly analysis view
+├── .env.example                                # Environment variable template
+├── .gitignore                                  # Root repository ignore rules
+├── flutter-preview-final.png                   # Final Flutter UI preview
+├── flutter-preview.png                         # Flutter UI preview
+├── index.html                                  # Web entry HTML
+├── login-premium-after.png                     # Login screen preview (after)
+├── login-premium.png                           # Login screen preview (initial)
+├── metadata.json                               # Applet / project metadata
+├── package-lock.json                           # Locked npm dependencies
+├── package.json                                # React + Vite scripts & dependencies
+├── react-preview.png                           # React UI preview
+├── README.md                                   # Repository documentation
+├── reference-preview.png                       # UI design reference
+├── run-check.png                               # Runtime verification screenshot
+├── tsconfig.json                               # TypeScript configuration
+└── vite.config.ts                              # Vite configuration
 ```
 
-## Cara Menjalankan
+## Getting Started
 
 ### 1. Web App (React + Vite)
 ```bash
 npm install
 npm run dev
 ```
-Untuk membuat build produksi:
+To build and preview for production:
 ```bash
 npm run build
 npm run preview
 ```
 
-### 2. Aplikasi Flutter (`monefy_widdcally`)
+### 2. Flutter App (`monefy_widdcally`)
 ```bash
 cd monefy_widdcally
 flutter pub get
 flutter devices
 flutter run -d chrome
 ```
-- Ganti `-d chrome` menjadi `-d edge` atau `-d windows` sesuai target yang tersedia.
-- Jika perintah `flutter` tidak dikenali di PowerShell, tambahkan direktori `bin` SDK Flutter ke `PATH` (contoh: `D:\flutter\bin`).
-- Untuk menjalankan pengujian:
+- Replace `-d chrome` with `-d edge` or `-d windows` depending on available targets.
+- If `flutter` is not recognized in PowerShell, add the SDK `bin` directory to `PATH` (for example, `D:\flutter\bin`).
+- To run tests:
 ```bash
 flutter test
 ```
 
-## Konfigurasi Lingkungan & Keamanan
-1. Salin `.env.example` menjadi `.env` pada direktori kerja lokal (jangan di-commit ke Git).
-2. Isi variabel yang dibutuhkan seperti `GEMINI_API_KEY` dan `APP_URL` di file `.env` lokal atau pada secret/environment platform hosting.
-3. Pastikan aturan `.gitignore` tetap mencakup `.env` dan `.env.*` agar kredensial tidak terekspos.
-4. Jika pernah ada secret asli yang sempat masuk ke riwayat commit, lakukan rotasi kunci pada penyedia layanan terkait.
+## Environment & Security
+1. Copy `.env.example` to `.env` in your local working directory (do not commit it).
+2. Populate required values such as `GEMINI_API_KEY` and `APP_URL` inside your local `.env` file or hosting environment secrets.
+3. Keep `.env` and `.env.*` covered in `.gitignore` so credentials are never tracked.
+4. If a real secret was ever committed to history, rotate it with the provider immediately.
 
-## Alur Kontribusi & Sinkronisasi Git
+## Git Workflow & Sync
 ```bash
 git status
 git pull --rebase origin main
@@ -139,6 +139,6 @@ git commit -m "feat: describe your change"
 git push origin main
 ```
 
-## Catatan Pengembangan
-- File gambar `*.png` di root berfungsi sebagai dokumentasi visual/pratinjau antarmuka; evaluasi kembali sebelum menjadikan repository publik agar ukuran riwayat tetap efisien.
-- Pisahkan perubahan eksperimental di `_drifttest/` dan `_scaffold/` dari rilis utama bila diperlukan.
+## Development Notes
+- Root `*.png` files serve as visual UI previews; review whether they are needed before making the repository public to keep history size lean.
+- Isolate experimental edits in `_drifttest/` and `_scaffold/` from main releases when appropriate.
