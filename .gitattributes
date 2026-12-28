@@ -1,0 +1,6 @@
+*.js linguist-vendored
+*.ts linguist-vendored
+*.tsx linguist-vendored
+_scaffold/** linguist-generated=true
+_drifttest/** linguist-generated=true
+monefy_widdcally/lib/** linguist-language=Dart
