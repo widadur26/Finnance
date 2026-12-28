@@ -13,3 +13,4 @@ monefy_widdcally/android/** linguist-vendored
 monefy_widdcally/ios/** linguist-vendored
 _scaffold/** linguist-generated=true
 _drifttest/** linguist-generated=true
+# linguist-bump 1
