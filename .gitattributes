@@ -5,6 +5,11 @@
 *.tsx linguist-vendored
 *.jsx linguist-vendored
 src/** linguist-vendored
+dist/** linguist-vendored
+build/** linguist-vendored
+monefy_widdcally/web/drift_worker.js linguist-generated=true
+monefy_widdcally/windows/** linguist-vendored
+monefy_widdcally/android/** linguist-vendored
+monefy_widdcally/ios/** linguist-vendored
 _scaffold/** linguist-generated=true
 _drifttest/** linguist-generated=true
-monefy_widdcally/web/drift_worker.js linguist-generated=true
