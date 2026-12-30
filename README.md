@@ -1,5 +1,5 @@
 ![Monefy WiddCally Preview](./monefy-preview.png)
-# Keuangan — Monefy (WiddCally)
+# Dompet Aplication (WiddCally)
 
 A multi-platform personal finance management application combining a **React + TypeScript + Vite** web interface and a **Flutter & Dart** cross-platform app (`monefy_widdcally`). Designed to track income and expenses, monitor monthly budgets, browse transaction history, analyze spending statistics, and manage accounts or wallets within a single ecosystem.
 
